@@ -15,6 +15,7 @@ export interface FeatureCardContent {
   icon: IconName;
   title: string;
   text: string;
+  backgroundImage?: string;
   link?: string;
   href?: string;
 }

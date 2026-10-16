@@ -34,21 +34,25 @@ export const serviceCards: FeatureCardContent[] = [
     icon: 'shield',
     title: 'Maintenance & Protection Services',
     text: 'Robust component protection to effectively manage grid fluctuations and enhance system durability.',
+    backgroundImage: engineerImage,
   },
   {
     icon: 'chart',
     title: 'Monitoring & Energy Reporting',
     text: 'Live telemetry and comprehensive reports on system health, string performance, and inverter status.',
+    backgroundImage: inverterImage,
   },
   {
     icon: 'battery',
     title: 'Storage & Battery Solutions',
     text: 'Advanced AC-coupled battery systems storing excess energy for evening use, while maintaining Feed-in Tariff compliance.',
+    backgroundImage: boardImage,
   },
   {
     icon: 'sun',
     title: 'Optimisation & System Upgrades',
     text: 'Seamless EV charger integration, intelligent energy diverters, and adaptable micro-inverters to maximise your system’s efficiency.',
+    backgroundImage: heroImage,
   },
 ];
 

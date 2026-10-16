@@ -4,6 +4,7 @@ export {
   RevenueMonitoringSection,
   SystemMonitoringSection,
   VulnerabilityMonitoringSection,
+  WhatWeDoSection,
 } from './MonitoringSections';
 export {
   BatteryCalculatorSection,

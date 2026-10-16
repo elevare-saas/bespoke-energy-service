@@ -2,14 +2,54 @@ import { Button } from '../ui/Button';
 import { FeatureCard } from '../ui/FeatureCard';
 import { Icon } from '../ui/Icon';
 import { SectionIntro } from '../ui/SectionIntro';
-import { diagnostics, monitoringCards } from '../../data/siteContent';
+import { diagnostics, monitoringCards, serviceCards } from '../../data/siteContent';
+
+const sampleSolarOutput = [
+  { day: 'Mon', expected: 17.8, actual: 15.2 },
+  { day: 'Tue', expected: 20.4, actual: 18.1 },
+  { day: 'Wed', expected: 16.1, actual: 14.4 },
+  { day: 'Thu', expected: 19.2, actual: 17.0 },
+  { day: 'Fri', expected: 14.6, actual: 12.1 },
+  { day: 'Sat', expected: 21.3, actual: 19.0 },
+  { day: 'Sun', expected: 18.7, actual: 15.7 },
+];
+
+export function WhatWeDoSection() {
+  return (
+    <section className="section what-we-do-section" id="section-what-we-do">
+      <div className="what-we-do-heading">
+        <h2>What We Do</h2>
+      </div>
+      <div className="what-we-do-grid">
+        {serviceCards.map((card) => (
+          <article className="what-we-do-card" key={card.title} tabIndex={0}>
+            <div
+              className="what-we-do-card-description"
+              style={{ backgroundImage: `linear-gradient(180deg, rgba(5,11,21,.74), rgba(5,11,21,.92)), url("${card.backgroundImage}")` }}
+            >
+              <p>{card.text}</p>
+            </div>
+            <div className="what-we-do-card-face">
+              <Icon name={card.icon} size={64} />
+              <h3>{card.title}</h3>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
 
 export function RevenueMonitoringSection() {
+  const expectedWeeklyOutput = sampleSolarOutput.reduce((total, day) => total + day.expected, 0);
+  const actualWeeklyOutput = sampleSolarOutput.reduce((total, day) => total + day.actual, 0);
+  const outputDifference = Math.round(((actualWeeklyOutput - expectedWeeklyOutput) / expectedWeeklyOutput) * 100);
+
   return (
-    <section className="section dark-section" id="section-fit-system-check-intro">
+    <section className="section dark-section what-can-do-section" id="section-fit-system-check-intro">
       <div className="split-layout">
         <div className="copy-column">
-          <SectionIntro eyebrow="SOLAR SYSTEM PROTECTION & MONITORING" title="Prevent Revenue Loss with Eco Energy Protect Monitoring" text="Many UK solar users rely on outdated mechanical meters that silently fail. Problems like inverter shutdowns, corrosion, or panel wear stop generation without notice, leading to extended, unnoticed revenue impacts." />
+          <SectionIntro eyebrow="" title="What Can Do" text="Many UK solar users rely on outdated mechanical meters that silently fail. Problems like inverter shutdowns, corrosion, or panel wear stop generation without notice, leading to extended, unnoticed revenue impacts." />
           <ul className="check-list">
             <li><Icon name="check" /> <span><b>Hidden Faults:</b> Without active monitoring, outages often remain unnoticed.</span></li>
             <li><Icon name="check" /> <span><b>Revenue Drain:</b> Gradual equipment degradation reduces your earnings.</span></li>
@@ -18,17 +58,36 @@ export function RevenueMonitoringSection() {
           <Button href="#section-fit-health-check-dashboard">Start My Eco Energy Check</Button>
         </div>
         <div className="insight-panel">
-          <div className="panel-topline"><span className="status-dot" /> ECO ENERGY PROTECT SYSTEM INSIGHTS <span className="live-label">LIVE</span></div>
+          <div className="dashboard-status">
+            <div><span>System size</span><strong>4.2 kWp</strong></div>
+            <span className="dashboard-period">Last 7 days</span>
+          </div>
+          <div className="dashboard-kpis">
+            <div><span>Actual</span><strong>{actualWeeklyOutput.toFixed(1)} <small>kWh</small></strong></div>
+            <div><span>Expected</span><strong>{expectedWeeklyOutput.toFixed(1)} <small>kWh</small></strong></div>
+            <div className="dashboard-kpi-difference"><span>Difference</span><strong>{outputDifference}%</strong></div>
+          </div>
           <div className="output-chart">
-            <div className="chart-label"><span>Actual Output vs Expected</span><b>-68% VARIANCE</b></div>
-            <div className="chart-bars"><span style={{ height: '94%' }} /><span style={{ height: '84%' }} /><span style={{ height: '78%' }} /><span style={{ height: '67%' }} /><span style={{ height: '56%' }} /><span style={{ height: '49%' }} /><span style={{ height: '42%' }} /><span style={{ height: '33%' }} /></div>
+            <div className="chart-label"><span>Daily generation</span><b>kWh</b></div>
+            <div className="chart-plot">
+              <div className="chart-y-axis"><span>24</span><span>16</span><span>8</span><span>0</span></div>
+              <div className="chart-bars">
+                {sampleSolarOutput.map((day) => (
+                  <div className="chart-day" key={day.day} role="img" aria-label={`${day.day}: ${day.actual} kilowatt-hours actual, ${day.expected} kilowatt-hours expected`}>
+                    <span className="chart-bar-pair">
+                      <i className="chart-expected" title={`${day.expected} kWh expected`} style={{ height: `${(day.expected / 24) * 100}%` }} />
+                      <i className="chart-actual" title={`${day.actual} kWh actual`} style={{ height: `${(day.actual / 24) * 100}%` }} />
+                    </span>
+                    <span className="chart-day-label">{day.day}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
             <div className="chart-legend"><span><i className="legend-green" /> Expected</span><span><i /> Actual</span></div>
           </div>
-          <div className="stat-row">
-            <div><strong>42 Days</strong><span>Average Undetected Downtime</span></div>
-            <div><strong>£640 - £1,280</strong><span>Estimated Annual Revenue Loss</span></div>
+          <div className="dashboard-alert">
+            <p><strong>12% below expected</strong><span>Persistent gaps may indicate shading or system faults.</span></p>
           </div>
-          <p className="panel-caption"><Icon name="bolt" size={18} /> Standard meters miss zero-output periods. Our active monitoring delivers real-time updates on your solar system’s health.</p>
         </div>
       </div>
     </section>
@@ -37,8 +96,8 @@ export function RevenueMonitoringSection() {
 
 export function DiagnosticsSection() {
   return (
-    <section className="section" id="section-performance-review-stats">
-      <SectionIntro eyebrow="COMPREHENSIVE SYSTEM DIAGNOSTICS & MONITORING" title="Professional Review Highlights System Performance Issues" text="Utilizes advanced telemetry to uncover inefficiencies and system degradation beyond standard meter capabilities, ensuring peak performance." />
+    <section className="section how-it-works-section" id="section-performance-review-stats">
+      <SectionIntro eyebrow="" title="How It Works" />
       <div className="card-grid three">
         {diagnostics.map((item) => <FeatureCard key={item.title} {...item} />)}
       </div>

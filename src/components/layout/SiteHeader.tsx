@@ -1,10 +1,20 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { logo, navItems } from '../../data/siteContent';
 
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const updateScrollState = () => setIsScrolled(window.scrollY > 0);
+
+    updateScrollState();
+    window.addEventListener('scroll', updateScrollState, { passive: true });
+    return () => window.removeEventListener('scroll', updateScrollState);
+  }, []);
+
   return (
-    <header className="site-header">
+    <header className={isScrolled ? 'site-header is-scrolled' : 'site-header'}>
       <a className="brand" href="#section-renewable-protection-hero" aria-label="Eco Energy Protect home">
         <img src={logo} alt="Eco Energy Protection Group" />
         <span>ECO ENERGY<br /><b>PROTECT</b></span>

@@ -1,6 +1,7 @@
 import {
   HeroSection,
   RevenueMonitoringSection,
+  WhatWeDoSection,
   DiagnosticsSection,
   SurgeProtectionSection,
   BatteryProtectionSection,
@@ -22,22 +23,28 @@ export function HomePage() {
   return (
     <main>
       <HeroSection />
+      <WhatWeDoSection />
       <RevenueMonitoringSection />
       <DiagnosticsSection />
+      <SolarTimelineSection />
+
+      <AboutSection />
+      {/* MEET THE ECO ENERGY PROTECT SYSTEM  */}
       <SurgeProtectionSection />
       <BatteryProtectionSection />
-      <BatteryCalculatorSection />
-      <SystemMonitoringSection />
-      <SolarTimelineSection />
       <SystemReportSection />
-      <BenefitsSection />
-      <SystemDetailsFaqSection />
+      {/* <SystemMonitoringSection /> */}
       <ProtectionComparisonSection />
-      <VulnerabilityMonitoringSection />
-      <ProtectionJourneySection />
-      <AboutSection />
+      <BatteryCalculatorSection />
+      <BenefitsSection />
+      
+
+
+      <SystemDetailsFaqSection />
+      {/* <VulnerabilityMonitoringSection /> */}
+      {/* <ProtectionJourneySection /> */}
+      {/* <ContactSection /> */}
       <FinalCallToActionSection />
-      <ContactSection />
     </main>
   );
 }

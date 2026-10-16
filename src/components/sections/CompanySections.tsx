@@ -1,5 +1,4 @@
 import { Button } from '../ui/Button';
-import { FeatureCard } from '../ui/FeatureCard';
 import { Icon } from '../ui/Icon';
 import { SectionIntro } from '../ui/SectionIntro';
 import { detailsImage, engineerImage, faqItems, finalImage, steps } from '../../data/siteContent';
@@ -7,12 +6,12 @@ import { detailsImage, engineerImage, faqItems, finalImage, steps } from '../../
 export function BenefitsSection() {
   return (
     <section className="section results-section" id="section-system-benefit-results">
-      <SectionIntro eyebrow="TRUSTED OUTCOMES" title="The Benefits of Eco Energy Protect" text="Insights Powered by UK Feed-in Tariff Solar Data" />
-      <div className="card-grid four benefits-grid">
-        <FeatureCard icon="chart" title="Up to 30%" text="Improved Self-Consumption Efficiency" />
-        <FeatureCard icon="clock" title="10+ Years" text="Extended System Lifespan through Proactive Care" />
-        <FeatureCard icon="shield" title="Full Coverage" text="Comprehensive Performance Reporting" />
-        <FeatureCard icon="bolt" title="Around the Clock" text="Real-Time Energy System Monitoring" />
+      <SectionIntro eyebrow="" title="The Benefits of Eco Energy Protect" text="" />
+      <div className="benefits-orbit">
+        <article className="benefit-circle benefit-circle-one"><h3>Up to 30%</h3></article>
+        <article className="benefit-circle benefit-circle-two"><h3>Around the Clock</h3></article>
+        <article className="benefit-circle benefit-circle-three"><h3>Full Coverage</h3></article>
+        <article className="benefit-circle benefit-circle-four"><h3>10+ Years</h3></article>
       </div>
     </section>
   );
@@ -22,9 +21,8 @@ export function SystemDetailsFaqSection() {
   return (
     <section className="section dark-section faq-section" id="section-system-details-help">
       <div className="faq-intro">
-        <SectionIntro eyebrow="EFFORTLESS PROCESS, ZERO COMPLICATIONS" title="Uncertain About Your Solar System’s Specifications?" text="No manuals or serial numbers required. We leverage satellite mapping and UK databases to accurately identify your solar array and inverter specifications." />
+        <SectionIntro eyebrow="" title="Uncertain About Your Solar System’s Specifications?" text="" />
         <Button href="#section-final-system-check-cta">Verify My Solar System</Button>
-        <p className="small-note">Complimentary diagnostic summary: No technical expertise needed</p>
       </div>
       <div className="faq-list">{faqItems.map((item) => <details key={item.question}><summary>{item.question}<span>⌄</span></summary><p>{item.answer}</p></details>)}</div>
     </section>
@@ -34,7 +32,8 @@ export function SystemDetailsFaqSection() {
 export function ProtectionComparisonSection() {
   return (
     <section className="section comparison-section" id="section-protection-vs-replacement">
-      <SectionIntro eyebrow="PROTECTION VS REPLACEMENT INSIGHTS" title="Choose Protection Over Replacement" text="Discover the lasting advantages of proactive protection versus expensive reactive replacements." />
+      <SectionIntro eyebrow="" title="Choose Protection Over Replacement" text="" />
+      {/* <SectionIntro eyebrow="" title="Choose Protection Over Replacement" text="Discover the lasting advantages of proactive protection versus expensive reactive replacements." /> */}
       <div className="comparison-grid">
         <article className="comparison-card hazard">
           <p className="eyebrow">UNPROTECTED SYSTEM HAZARDS</p><h3>Reactive Component Replacement</h3>
@@ -70,8 +69,8 @@ export function AboutSection() {
       <img src={engineerImage} alt="Certified Eco Energy Protection Group engineers examining solar technical schematics and UK safety specifications" />
       <div className="about-copy"><SectionIntro eyebrow="UK SOLAR ENERGY PROTECTION" title="Trusted Protection & Control" text="Eco Energy Protect offers expert monitoring, maintenance, and energy management tailored for UK solar PV systems, including Feed-in Tariff configurations. We optimise self-consumption and guarantee system reliability." />
         <p>Our specialists apply cutting-edge diagnostics, continuous surveillance, and proactive upkeep to safeguard your renewable systems and sustain optimal efficiency.</p>
-        <ul className="check-list compact"><li><Icon name="check" /> In-depth Monitoring &amp; Transparent Energy Insights</li><li><Icon name="check" /> Ongoing Maintenance, Surge Guarding &amp; Consistent Performance</li></ul>
-        <Button href="#section-ILoNgoM2mI">VERIFY MY SYSTEM</Button>
+        {/* <ul className="check-list compact"><li><Icon name="check" /> In-depth Monitoring &amp; Transparent Energy Insights</li><li><Icon name="check" /> Ongoing Maintenance, Surge Guarding &amp; Consistent Performance</li></ul> */}
+        <div className="about-action"><Button href="#section-ILoNgoM2mI">VERIFY MY SYSTEM</Button></div>
       </div>
     </section>
   );
@@ -81,11 +80,10 @@ export function FinalCallToActionSection() {
   return (
     <section className="final-cta" id="section-final-system-check-cta" style={{ backgroundImage: `linear-gradient(90deg, rgba(5,11,21,.94), rgba(5,11,21,.76)), url("${finalImage}")` }}>
       <div className="final-inner">
-        <p className="eyebrow">FINAL STEP • VERIFY YOUR SYSTEM’S HEALTH</p>
         <h2>Your Solar System Deserves<br /> Reliable Protection</h2>
         <p>Ensure flawless operation and maximise your solar system’s efficiency with a certified energy protection check. Complete your independent review in just 60 seconds.</p>
-        <div className="hero-actions"><Button href="#section-ILoNgoM2mI">Review Solar System Status</Button><Button href="#section-battery-opportunity-calculator" secondary>Explore Battery Protection</Button></div>
-        <span className="assurance">✓ Independent Verification • ✓ No Personal Data Required • ✓ Instant Results in 60 Seconds</span>
+        <div className="hero-actions"><Button href="/dashboard">Review Solar System Status</Button><Button href="/dashboard" secondary>Explore Battery Protection</Button></div>
+        {/* <span className="assurance">✓ Independent Verification • ✓ No Personal Data Required • ✓ Instant Results in 60 Seconds</span> */}
       </div>
     </section>
   );
