@@ -21,12 +21,11 @@ export const detailsImage =
 
 export const navItems: readonly NavItem[] = [
   ['Home', '#section-renewable-protection-hero'],
-  ['Check My System', '#section-ILoNgoM2mI'],
-  ['Solutions', '#section-protection-services-grid'],
-  ['How It Works', '#section-energy-protection-journey'],
-  ['Existing Solar Owners', '#section-solar-system-evolution'],
+  ['What We Do', '#section-what-we-do'],
+  ['How It Works', '#section-performance-review-stats'],
+  ['Who We Are', '#section-why-eco-energy-protection'],
+  ['Meet Eco Energy', '#section-surge-protection-tech'],
   ['Results', '#section-system-benefit-results'],
-  ['About', '#section-why-eco-energy-protection'],
 ];
 
 export const serviceCards: FeatureCardContent[] = [

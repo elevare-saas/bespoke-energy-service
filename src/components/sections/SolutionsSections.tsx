@@ -4,6 +4,7 @@ import { Icon } from '../ui/Icon';
 import { SectionIntro } from '../ui/SectionIntro';
 import { Slider } from '../ui/Slider';
 import { boardImage, inverterImage, lifecycle, surgeControlImage, surgeImage } from '../../data/siteContent';
+import { monthlySolarReadings, solarSystemDetails } from '../../data/solarPerformance';
 
 let twinkleSeed = 0x6d2b79f5;
 const nextTwinkleRandom = () => {
@@ -108,6 +109,12 @@ export function BatteryCalculatorSection() {
   const savings = Math.round(943 * (tariff / 29) * (usage / 4200) * (capacity / 4) * (battery / 5.6));
   const selfUse = Math.min(92, Math.round(66 + (battery - 5.6) * 2.3 + (capacity - 4) * 1.5));
   const surplus = Math.round(1613 * capacity / 4);
+  const totalYieldFactor = monthlySolarReadings.reduce((total, month) => total + month.yieldFactor, 0);
+  const monthlySavings = monthlySolarReadings.map((month) => ({
+    ...month,
+    savings: savings * month.yieldFactor / totalYieldFactor,
+  }));
+  const maxMonthlySavings = Math.max(...monthlySavings.map((month) => month.savings));
   return (
     <section className="section dark-section calculator-section" id="section-battery-opportunity-calculator">
       <SectionIntro eyebrow="" title="Explore Your Battery Opportunity" text="" />
@@ -121,7 +128,9 @@ export function BatteryCalculatorSection() {
           <Slider label="Recommended Battery Capacity (kWh)" value={battery} min={2} max={20} step={0.1} suffix=" kWh" onChange={setBattery} />
         </div>
         <div className="calculator-results">
-          <div className="savings-card"><span>Projected Annual Savings</span><strong>£{savings.toLocaleString('en-GB')} <small>/yr</small></strong><p>Maximise self-consumption and tariff benefits</p><div className="savings-chart"><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /></div></div>
+          <div className="savings-card"><span>Projected Annual Savings</span><strong>£{savings.toLocaleString('en-GB')} <small>/yr</small></strong><p>Maximise self-consumption and tariff benefits</p><div className="savings-chart" aria-label="Projected monthly savings distribution">
+            {monthlySavings.map((month) => <i key={month.month} title={`${month.month}: £${Math.round(month.savings).toLocaleString('en-GB')}`} style={{ height: `${month.savings / maxMonthlySavings * 100}%` }} />)}
+          </div></div>
           <div className="result-pair"><div><span>Energy Self-Consumption Rate</span><strong>{selfUse}%</strong></div><div><span>Solar Surplus Retained</span><strong>{surplus.toLocaleString('en-GB')} kWh</strong></div></div>
           <div className="independence"><div><span>Grid Independence Index</span><b>{selfUse}% Solar/Stored</b></div><div className="progress-track"><span style={{ width: `${selfUse}%` }} /></div></div>
           <Button href="#section-final-system-check-cta">Explore Battery Solutions</Button>
@@ -149,29 +158,56 @@ export function SolarTimelineSection() {
 }
 
 export function SystemReportSection() {
+  const systemCapacity = solarSystemDetails.panelCount * solarSystemDetails.panelWatts / 1000;
+  const installationYear = new Date().getFullYear() - solarSystemDetails.systemAgeYears;
+  const annualTarget = systemCapacity * solarSystemDetails.annualYieldPerKwp;
+  const annualActual = monthlySolarReadings.reduce((total, month) => total + month.actualKwh, 0);
+  const generationRate = annualActual / annualTarget * 100;
+  const generationShortfall = annualTarget - annualActual;
+  const estimatedAnnualLoss = Math.round(generationShortfall * solarSystemDetails.exportTariffPencePerKwh / 100);
+  const pvStringIsolation = solarSystemDetails.pvStringInsulationMOhm / solarSystemDetails.requiredPvStringInsulationMOhm * 100;
+  const inverterEfficiency = solarSystemDetails.inverterTestOutputKwh / solarSystemDetails.inverterTestInputKwh * 100;
+  const monthlyPerformance = monthlySolarReadings.map((month) => ({
+    ...month,
+    targetKwh: systemCapacity * month.yieldFactor,
+  }));
+  const maxMonthlyGeneration = Math.max(...monthlyPerformance.map((month) => month.targetKwh));
+  const latestAudit = new Intl.DateTimeFormat('en-GB', { month: 'short', year: 'numeric' }).format(new Date());
   return (
     <section className="section dark-section report-section" id="section-fit-health-check-dashboard">
       <SectionIntro eyebrow="" title="Advanced Monitoring for Your Solar & FiT System" text="" />
       <div className="report-card">
-        <div className="report-header"><span><i className="status-dot" /> SYSTEM DIAGNOSTIC TELEMETRY #FIT-8829</span><b>Active Feed-in Tariff</b></div>
+        <div className="report-header"><span><i className="status-dot" /> SYSTEM DIAGNOSTIC TELEMETRY</span><b>Active Feed-in Tariff</b></div>
         <div className="report-stats">
-          <div><span>Installation Year</span><strong>2014</strong><em>Review Recommended</em></div>
-          <div><span>Solar Capacity</span><strong>3.84 <small>kWp</small></strong><em>16 Monocrystalline Panels</em></div>
-          <div><span>Generation vs Target</span><strong>74.2 <small>%</small></strong><em>25.8% Below Expected</em></div>
-          <div><span>Estimated Annual Loss</span><strong>£380 <small>/yr</small></strong><em>Missed Feed-in Tariff Income</em></div>
+          <div><span>Installation Year</span><strong>{installationYear}</strong><em>{solarSystemDetails.systemAgeYears} years in service</em></div>
+          <div><span>Solar Capacity</span><strong>{systemCapacity.toFixed(2)} <small>kWp</small></strong><em>{solarSystemDetails.panelCount} panels × {solarSystemDetails.panelWatts} W</em></div>
+          <div><span>Generation vs Target</span><strong>{generationRate.toFixed(1)} <small>%</small></strong><em>{(100 - generationRate).toFixed(1)}% below expected</em></div>
+          <div><span>Estimated Annual Loss</span><strong>£{estimatedAnnualLoss.toLocaleString('en-GB')} <small>/yr</small></strong><em>{Math.round(generationShortfall).toLocaleString('en-GB')} kWh below target</em></div>
         </div>
         <div className="report-body">
           <div className="performance-panel">
-            <div className="report-subhead"><h3>System Performance &amp; Degradation</h3><span>Last Audit: Sept 2026</span></div>
-            <div className="performance-row"><span>Current Energy Generation</span><strong>2,850 kWh / yr</strong></div>
-            <div className="performance-row"><span>Potential Output with Service</span><strong className="green-text">3,840 kWh / yr</strong></div>
-            <div className="generation-bars"><span style={{ height: '60%' }} /><span style={{ height: '72%' }} /><span style={{ height: '65%' }} /><span style={{ height: '84%' }} /><span style={{ height: '68%' }} /><span style={{ height: '92%' }} /><span style={{ height: '75%' }} /><span style={{ height: '88%' }} /><span style={{ height: '62%' }} /><span style={{ height: '80%' }} /></div>
+            <div className="report-subhead"><h3>System Performance &amp; Degradation</h3><span>Report generated: {latestAudit}</span></div>
+            <div className="performance-row"><span>Current Energy Generation</span><strong>{annualActual.toLocaleString('en-GB')} kWh / yr</strong></div>
+            <div className="performance-row"><span>Potential Output with Service</span><strong className="green-text">{annualTarget.toLocaleString('en-GB')} kWh / yr</strong></div>
+            <div className="generation-bars" aria-label="Monthly energy generation, scaled to the highest month">
+              {monthlyPerformance.map((month) => (
+                <div className="generation-bar-pair" key={month.month} title={`${month.month}: ${month.actualKwh} kWh actual, ${month.targetKwh} kWh target`}>
+                  <i className="generation-bar-target" style={{ height: `${month.targetKwh / maxMonthlyGeneration * 100}%` }} />
+                  <i className="generation-bar-actual" style={{ height: `${month.actualKwh / maxMonthlyGeneration * 100}%` }} />
+                </div>
+              ))}
+            </div>
             <p>Output is below optimal. Key issues include aging inverter capacitors. Address these to boost stability and self-use.</p>
           </div>
-          <div className="health-panel"><h3>Component Health Summary</h3>{[['PV String Isolation', 'Optimal (98%)'], ['Surge Protection', 'Not Installed'], ['Inverter Efficiency', 'Reduced (78%)'], ['Battery Integration Readiness', 'Compatible with Upgrades']].map(([label, value]) => <div className="health-row" key={label}><span><i className={value.startsWith('Optimal') || value.startsWith('Compatible') ? 'health-dot' : 'health-dot warning'} />{label}</span><b>{value}</b></div>)}</div>
+          <div className="health-panel"><h3>Component Health Summary</h3>{[
+            ['PV String Isolation', `Optimal (${pvStringIsolation.toFixed(0)}%)`],
+            ['Surge Protection', 'Not Installed'],
+            ['Inverter Efficiency', `Reduced (${inverterEfficiency.toFixed(0)}%)`],
+            ['Battery Integration Readiness', 'Compatible with Upgrades'],
+          ].map(([label, value]) => <div className="health-row" key={label}><span><i className={value.startsWith('Optimal') || value.startsWith('Compatible') ? 'health-dot' : 'health-dot warning'} />{label}</span><b>{value}</b></div>)}</div>
         </div>
       </div>
-      <div className="report-cta"><Button href="/dashboard">Start My Eco Energy System Check</Button></div>
+      <div className="report-cta"><p className="small-note">Illustrative figures calculated from sample system specifications and monthly readings.</p><Button href="/dashboard">Start My Eco Energy System Check</Button></div>
     </section>
   );
 }

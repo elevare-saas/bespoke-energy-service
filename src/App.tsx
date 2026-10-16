@@ -4,7 +4,11 @@ import { HomePage } from './pages/HomePage';
 
 export default function App() {
   if (window.location.pathname === '/dashboard') {
-    return <DashboardPage />;
+    return (
+      <SiteLayout>
+        <DashboardPage />
+      </SiteLayout>
+    );
   }
 
   return (

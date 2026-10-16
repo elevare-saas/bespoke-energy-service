@@ -1,7 +1,7 @@
 import { Button } from '../ui/Button';
 import { Icon } from '../ui/Icon';
 import { SectionIntro } from '../ui/SectionIntro';
-import { detailsImage, engineerImage, faqItems, finalImage, steps } from '../../data/siteContent';
+import { detailsImage, engineerImage, faqItems, steps } from '../../data/siteContent';
 
 export function BenefitsSection() {
   return (
@@ -67,7 +67,7 @@ export function AboutSection() {
   return (
     <section className="section dark-section about-section" id="section-why-eco-energy-protection">
       <img src={engineerImage} alt="Certified Eco Energy Protection Group engineers examining solar technical schematics and UK safety specifications" />
-      <div className="about-copy"><SectionIntro eyebrow="UK SOLAR ENERGY PROTECTION" title="Trusted Protection & Control" text="Eco Energy Protect offers expert monitoring, maintenance, and energy management tailored for UK solar PV systems, including Feed-in Tariff configurations. We optimise self-consumption and guarantee system reliability." />
+      <div className="about-copy"><SectionIntro eyebrow="" title="Trusted Protection & Control" text="Eco Energy Protect offers expert monitoring, maintenance, and energy management tailored for UK solar PV systems, including Feed-in Tariff configurations. We optimise self-consumption and guarantee system reliability." />
         <p>Our specialists apply cutting-edge diagnostics, continuous surveillance, and proactive upkeep to safeguard your renewable systems and sustain optimal efficiency.</p>
         {/* <ul className="check-list compact"><li><Icon name="check" /> In-depth Monitoring &amp; Transparent Energy Insights</li><li><Icon name="check" /> Ongoing Maintenance, Surge Guarding &amp; Consistent Performance</li></ul> */}
         <div className="about-action"><Button href="#section-ILoNgoM2mI">VERIFY MY SYSTEM</Button></div>
@@ -77,10 +77,22 @@ export function AboutSection() {
 }
 
 export function FinalCallToActionSection() {
+  const titleLines = ['Your Solar System', 'Deserves', 'Reliable Protection'];
+  let characterIndex = 0;
+
   return (
-    <section className="final-cta" id="section-final-system-check-cta" style={{ backgroundImage: `linear-gradient(90deg, rgba(5,11,21,.94), rgba(5,11,21,.76)), url("${finalImage}")` }}>
+    <section className="final-cta" id="section-final-system-check-cta">
       <div className="final-inner">
-        <h2>Your Solar System Deserves<br /> Reliable Protection</h2>
+        <h2 className="final-cta-title" aria-label={titleLines.join(' ')}>
+          {titleLines.map((line) => (
+            <span className="final-cta-title-line" aria-hidden="true" key={line}>
+              {Array.from(line).map((character) => {
+                const delay = `${characterIndex++ * 45}ms`;
+                return <span className="final-cta-title-char" key={characterIndex} style={{ animationDelay: delay }}>{character === ' ' ? '\u00a0' : character}</span>;
+              })}
+            </span>
+          ))}
+        </h2>
         <p>Ensure flawless operation and maximise your solar system’s efficiency with a certified energy protection check. Complete your independent review in just 60 seconds.</p>
         <div className="hero-actions"><Button href="/dashboard">Review Solar System Status</Button><Button href="/dashboard" secondary>Explore Battery Protection</Button></div>
         {/* <span className="assurance">✓ Independent Verification • ✓ No Personal Data Required • ✓ Instant Results in 60 Seconds</span> */}

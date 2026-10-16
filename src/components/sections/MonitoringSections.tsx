@@ -44,6 +44,8 @@ export function RevenueMonitoringSection() {
   const expectedWeeklyOutput = sampleSolarOutput.reduce((total, day) => total + day.expected, 0);
   const actualWeeklyOutput = sampleSolarOutput.reduce((total, day) => total + day.actual, 0);
   const outputDifference = Math.round(((actualWeeklyOutput - expectedWeeklyOutput) / expectedWeeklyOutput) * 100);
+  const chartMaximum = Math.ceil(Math.max(...sampleSolarOutput.map((day) => day.expected)) / 8) * 8;
+  const chartTicks = [chartMaximum, Math.round(chartMaximum * 2 / 3), Math.round(chartMaximum / 3), 0];
 
   return (
     <section className="section dark-section what-can-do-section" id="section-fit-system-check-intro">
@@ -70,13 +72,13 @@ export function RevenueMonitoringSection() {
           <div className="output-chart">
             <div className="chart-label"><span>Daily generation</span><b>kWh</b></div>
             <div className="chart-plot">
-              <div className="chart-y-axis"><span>24</span><span>16</span><span>8</span><span>0</span></div>
+              <div className="chart-y-axis">{chartTicks.map((tick) => <span key={tick}>{tick}</span>)}</div>
               <div className="chart-bars">
                 {sampleSolarOutput.map((day) => (
                   <div className="chart-day" key={day.day} role="img" aria-label={`${day.day}: ${day.actual} kilowatt-hours actual, ${day.expected} kilowatt-hours expected`}>
                     <span className="chart-bar-pair">
-                      <i className="chart-expected" title={`${day.expected} kWh expected`} style={{ height: `${(day.expected / 24) * 100}%` }} />
-                      <i className="chart-actual" title={`${day.actual} kWh actual`} style={{ height: `${(day.actual / 24) * 100}%` }} />
+                      <i className="chart-expected" title={`${day.expected} kWh expected`} style={{ height: `${(day.expected / chartMaximum) * 100}%` }} />
+                      <i className="chart-actual" title={`${day.actual} kWh actual`} style={{ height: `${(day.actual / chartMaximum) * 100}%` }} />
                     </span>
                     <span className="chart-day-label">{day.day}</span>
                   </div>
@@ -86,7 +88,7 @@ export function RevenueMonitoringSection() {
             <div className="chart-legend"><span><i className="legend-green" /> Expected</span><span><i /> Actual</span></div>
           </div>
           <div className="dashboard-alert">
-            <p><strong>12% below expected</strong><span>Persistent gaps may indicate shading or system faults.</span></p>
+            <p><strong>{outputDifference === 0 ? 'On target' : `${Math.abs(outputDifference)}% ${outputDifference < 0 ? 'below' : 'above'} expected`}</strong><span>Persistent gaps may indicate shading or system faults.</span></p>
           </div>
         </div>
       </div>

@@ -76,7 +76,7 @@ export function SiteFooter() {
         <div className="footer-main">
           <div className="footer-brand"><img src={logo} alt="ECO ENERGY PROTECTION GROUP Logo" /><strong>Trusted Protection for Your Solar Investment</strong><p>Specialists in securing UK solar and Feed-in Tariff systems with innovative monitoring, maintenance, and upgrade services.</p></div>
           <div><h3>Upgrades &amp; Solutions</h3><a href="#section-fit-health-check-dashboard">Solar System Monitoring</a><a href="#section-protection-vs-replacement">System Enhancements</a><a href="#section-battery-storage-solutions">Battery Storage Solutions</a><a href="#section-surge-protection-tech">Surge &amp; Inverter Protection</a><a href="#section-battery-opportunity-calculator">Battery Opportunity Calculator</a></div>
-          <div><h3>About Eco Energy Protect</h3><a href="#section-why-eco-energy-protection">Who We Are</a><a href="#section-performance-review-stats">Engineering Quality</a><a href="#section-final-system-check-cta">Schedule a System Check</a></div>
+          <div><h3>About Eco Energy Protect</h3><a href="#section-why-eco-energy-protection">Who We Are</a><a href="#section-performance-review-stats">How It Works</a><a href="#section-surge-protection-tech">Meet Eco Energy Protect</a><a href="#section-final-system-check-cta">Schedule a System Check</a></div>
           <div><h3>Customer Care</h3><p>UK Technical Support Line:<br /><a href="tel:02036421210">020 3642 1210</a></p><p>System Diagnostics &amp; Audits:<br /><a href="mailto:support@ecoenergyprotection.co.uk">support@ecoenergyprotection.co.uk</a></p><p>Mon - Fri: 8:30am - 6:00pm</p></div>
         </div>
         <div className="footer-socials">
