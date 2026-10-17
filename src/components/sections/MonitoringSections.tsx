@@ -101,7 +101,7 @@ export function DiagnosticsSection() {
     <section className="section how-it-works-section" id="section-performance-review-stats">
       <SectionIntro eyebrow="" title="How It Works" />
       <div className="card-grid three">
-        {diagnostics.map((item) => <FeatureCard key={item.title} {...item} />)}
+        {diagnostics.map((item) => <FeatureCard key={item.title} {...item} showIcon={false} />)}
       </div>
     </section>
   );

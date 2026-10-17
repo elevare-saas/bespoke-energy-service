@@ -207,7 +207,7 @@ export function SystemReportSection() {
           ].map(([label, value]) => <div className="health-row" key={label}><span><i className={value.startsWith('Optimal') || value.startsWith('Compatible') ? 'health-dot' : 'health-dot warning'} />{label}</span><b>{value}</b></div>)}</div>
         </div>
       </div>
-      <div className="report-cta"><p className="small-note">Illustrative figures calculated from sample system specifications and monthly readings.</p><Button href="/dashboard">Start My Eco Energy System Check</Button></div>
+      <div className="report-cta"><Button href="/dashboard">Start My Eco Energy System Check</Button></div>
     </section>
   );
 }
