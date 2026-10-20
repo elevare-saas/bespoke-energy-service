@@ -14,6 +14,17 @@ export function HeroSection() {
 
   return (
     <section className="hero" id="section-renewable-protection-hero" style={{ backgroundImage: `linear-gradient(180deg, rgba(5,11,21,.38), #050b15 98%), url("${heroImage}")` }}>
+      <video
+        aria-hidden="true"
+        autoPlay
+        className="hero-video"
+        loop
+        muted
+        playsInline
+        poster={heroImage}
+        preload="auto"
+        src="/video.mp4"
+      />
       <div className="hero-content">
         <h1 aria-label="Secure your Renewable Energy System. Guarantee Reliability & optimal Use.">
           {heroTitleLines.map((line, lineIndex) => (
