@@ -29,7 +29,7 @@ export function HomePage() {
       <SolarTimelineSection />
 
       <AboutSection />
-      {/* MEET THE ECO ENERGY PROTECT SYSTEM  */}
+      {/* MEET THE BESPOKE ENERGY SERVICE SYSTEM  */}
       <SurgeProtectionSection />
       <BatteryProtectionSection />
       <SystemReportSection />

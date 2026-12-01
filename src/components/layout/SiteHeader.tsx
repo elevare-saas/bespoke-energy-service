@@ -16,9 +16,9 @@ export function SiteHeader() {
 
   return (
     <header className={isScrolled ? 'site-header is-scrolled' : 'site-header'}>
-      <a className="brand" href={`${homePath}#section-renewable-protection-hero`} aria-label="Eco Energy Protect home">
-        <img src={logo} alt="Eco Energy Protection Group" />
-        <span>ECO ENERGY<br /><b>PROTECT</b></span>
+      <a className="brand" href={`${homePath}#section-renewable-protection-hero`} aria-label="Bespoke Energy Service home">
+        <img src={logo} alt="Bespoke Energy Service" />
+        <span>BESPOKE ENERGY<br /><b>SERVICE</b></span>
       </a>
       <button className="menu-toggle" aria-label="Toggle navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
         <span /><span /><span />

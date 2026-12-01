@@ -57,7 +57,7 @@ export function RevenueMonitoringSection() {
             <li><Icon name="check" /> <span><b>Revenue Drain:</b> Gradual equipment degradation reduces your earnings.</span></li>
             <li><Icon name="check" /> <span><b>No Early Warnings:</b> Traditional meters don’t alert you, increasing risk of loss.</span></li>
           </ul>
-          <Button href="#section-fit-health-check-dashboard">Start My Eco Energy Check</Button>
+          <Button href="#section-fit-health-check-dashboard">Start My Bespoke Energy Check</Button>
         </div>
         <div className="insight-panel">
           <div className="dashboard-status">

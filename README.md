@@ -1,8 +1,8 @@
-# Eco Energy Protect
+# Bespoke Energy Service
 
 > **Notice:** This website was taken down on **27 October 2026** and is no longer live. This repository is kept for reference only.
 
-React + TypeScript single-page frontend for the Eco Energy Protect website.
+React + TypeScript single-page frontend for the Bespoke Energy Service website.
 
 ## Development
 

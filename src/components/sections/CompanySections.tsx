@@ -6,7 +6,7 @@ import { detailsImage, engineerImage, faqItems, steps } from '../../data/siteCon
 export function BenefitsSection() {
   return (
     <section className="section results-section" id="section-system-benefit-results">
-      <SectionIntro eyebrow="" title="The Benefits of Eco Energy Protect" text="" />
+      <SectionIntro eyebrow="" title="The Benefits of Bespoke Energy Service" text="" />
       <div className="benefits-orbit">
         <article className="benefit-circle benefit-circle-one"><h3>Up to 30%</h3></article>
         <article className="benefit-circle benefit-circle-two"><h3>Around the Clock</h3></article>
@@ -65,9 +65,9 @@ export function ProtectionJourneySection() {
 
 export function AboutSection() {
   return (
-    <section className="section dark-section about-section" id="section-why-eco-energy-protection">
-      <img src={engineerImage} alt="Certified Eco Energy Protection Group engineers examining solar technical schematics and UK safety specifications" />
-      <div className="about-copy"><SectionIntro eyebrow="" title="Trusted Protection & Control" text="Eco Energy Protect offers expert monitoring, maintenance, and energy management tailored for UK solar PV systems, including Feed-in Tariff configurations. We optimise self-consumption and guarantee system reliability." />
+    <section className="section dark-section about-section" id="section-why-bespoke-energy-protection">
+      <img src={engineerImage} alt="Certified Bespoke Energy Service engineers examining solar technical schematics and UK safety specifications" />
+      <div className="about-copy"><SectionIntro eyebrow="" title="Trusted Protection & Control" text="Bespoke Energy Service offers expert monitoring, maintenance, and energy management tailored for UK solar PV systems, including Feed-in Tariff configurations. We optimise self-consumption and guarantee system reliability." />
         <p>Our specialists apply cutting-edge diagnostics, continuous surveillance, and proactive upkeep to safeguard your renewable systems and sustain optimal efficiency.</p>
         {/* <ul className="check-list compact"><li><Icon name="check" /> In-depth Monitoring &amp; Transparent Energy Insights</li><li><Icon name="check" /> Ongoing Maintenance, Surge Guarding &amp; Consistent Performance</li></ul> */}
         <div className="about-action"><Button href="#section-ILoNgoM2mI">VERIFY MY SYSTEM</Button></div>

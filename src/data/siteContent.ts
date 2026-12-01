@@ -1,7 +1,6 @@
 import type { FeatureCardContent, NavItem } from '../types/siteContent';
 
-export const logo =
-  'https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/S0xfpENMhzLVIxkBqv1A/media/6aa6490f49f830e49bf671ee.png';
+export const logo = '/assets/logo.png';
 export const heroImage =
   'https://images.leadconnectorhq.com/image/f_webp/q_80/r_900/u_https://storage.googleapis.com/funnel-ai-production/image-generation/S0xfpENMhzLVIxkBqv1A/aae024f8-4f63-4f73-b2a6-d735d784b724.png';
 export const surgeImage =
@@ -23,8 +22,8 @@ export const navItems: readonly NavItem[] = [
   ['Home', '#section-renewable-protection-hero'],
   ['What We Do', '#section-what-we-do'],
   ['How It Works', '#section-performance-review-stats'],
-  ['Who We Are', '#section-why-eco-energy-protection'],
-  ['Meet Eco Energy', '#section-surge-protection-tech'],
+  ['Who We Are', '#section-why-bespoke-energy-protection'],
+  ['Meet Bespoke Energy', '#section-surge-protection-tech'],
   ['Results', '#section-system-benefit-results'],
 ];
 

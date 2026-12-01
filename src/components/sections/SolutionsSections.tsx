@@ -24,8 +24,9 @@ export function SurgeProtectionSection() {
     <section className="section dark-section surge-protection-section" id="section-surge-protection-tech">
       <div className="section-intro surge-system-heading">
         <h2>
-          <span className="surge-title-primary">MEET THE <span className="report-heading-highlight">ECO ENERGY</span></span>
-          <span className="surge-title-primary">PROTECT SYSTEM</span>
+          <span className="surge-title-primary">MEET THE</span>
+          <span className="surge-title-primary"><span className="report-heading-highlight">BESPOKE ENERGY</span></span>
+          <span className="surge-title-primary">SERVICE SYSTEM</span>
         </h2>
       </div>
       <div className="surge-protection-panels">
@@ -207,7 +208,7 @@ export function SystemReportSection() {
           ].map(([label, value]) => <div className="health-row" key={label}><span><i className={value.startsWith('Optimal') || value.startsWith('Compatible') ? 'health-dot' : 'health-dot warning'} />{label}</span><b>{value}</b></div>)}</div>
         </div>
       </div>
-      <div className="report-cta"><Button href="/dashboard">Start My Eco Energy System Check</Button></div>
+      <div className="report-cta"><Button href="/dashboard">Start My Bespoke Energy System Check</Button></div>
     </section>
   );
 }
